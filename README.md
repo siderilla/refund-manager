@@ -29,8 +29,13 @@ Needs the [backend](https://github.com/siderilla/RefundManager) running too (wit
 
 # Try the demo
 
-The 4 seed employees all share the password **`Demo2026!`** (see the [backend README](https://github.com/siderilla/RefundManager) for how it's bootstrapped). Log in with any employee's name + surname and that password; the one with the `HR Manager` role can approve/reject refund requests.
+**Live at [refund-manager-bz28.netlify.app](https://refund-manager-bz28.netlify.app)** — no setup needed.
 
-Still a work in progress. A live demo with a hosted database is coming soon!
+The 4 seed employees all share the password **`Demo2026!`** (see the [backend README](https://github.com/siderilla/RefundManager) for how it's bootstrapped). Log in with any of these name/surname pairs + that password:
+
+- **Mark White** — HR Manager (can approve/reject refund requests)
+- Laura Ross — Analyst
+- Sarah Collins — Assistant
+- Andrew Smith — Operations Manager
 
 Enjoy ⋆｡°✩
