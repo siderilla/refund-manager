@@ -68,10 +68,13 @@ export class WidgetBudgetstatus {
 	constructor() {
 		effect(() => {
 			const empId = this.employee()?.id;
+			const hr = this.isHR();
 			const m = this.displayMonth();
 			const y = this.year();
 
-			if (empId && m && y) {
+			// a specific employee is needed for a personal view; the HR "all
+			// employees" view (no employee selected) fetches the aggregate instead.
+			if ((empId || hr) && m && y) {
 				this.displayPercentage.set(0);
 
 				this.outlayService.getBudgetSummary(empId, m, y).subscribe({

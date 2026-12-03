@@ -28,8 +28,9 @@ export class OutlayService {
 		});
 	}
 
-	getBudgetSummary(employeeId: string, month?: number, year?: number): Observable<CategoryBudgetSummaryDto[]> {
-		let params: any = { employeeId };
+	getBudgetSummary(employeeId?: string, month?: number, year?: number): Observable<CategoryBudgetSummaryDto[]> {
+		let params: any = {};
+		if (employeeId) params.employeeId = employeeId;
 		if (month) params.month = month;
 		if (year) params.year = year;
 
