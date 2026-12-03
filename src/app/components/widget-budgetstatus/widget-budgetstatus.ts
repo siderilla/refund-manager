@@ -44,7 +44,8 @@ export class WidgetBudgetstatus {
 	year = input.required<number>();
 
 	percentage = computed(() => {
-		const calc = Math.round((this.spentAmount() / this.totalBudget()) * 100);
+		const total = this.totalBudget();
+		const calc = total > 0 ? Math.round((this.spentAmount() / total) * 100) : 0;
 		return Math.min(100, Math.max(0, calc)); // cap tra 0 e 100
 	});
 
