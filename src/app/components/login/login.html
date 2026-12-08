@@ -9,7 +9,12 @@
 			</div>
 			<input id="name" type="text" formControlName="name" placeholder="First Name">
 			<input id="surname" type="text" formControlName="surname" placeholder="Last Name">
-			<input id="password" type="password" formControlName="password" placeholder="Password">
+			<div class="password-field">
+				<input id="password" [type]="showPassword() ? 'text' : 'password'" formControlName="password" placeholder="Password">
+				<button type="button" class="toggle-password" (click)="togglePasswordVisibility()" [attr.aria-label]="showPassword() ? 'Hide password' : 'Show password'">
+					<i class="fa-solid" [class.fa-eye]="!showPassword()" [class.fa-eye-slash]="showPassword()"></i>
+				</button>
+			</div>
 			@if (errorMessage()) {
 				<p class="login-error">{{ errorMessage() }}</p>
 			}

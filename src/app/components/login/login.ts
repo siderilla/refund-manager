@@ -1,4 +1,4 @@
-import { Component, input, output, ChangeDetectionStrategy } from '@angular/core';
+import { Component, input, output, signal, ChangeDetectionStrategy } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 
 @Component({
@@ -12,11 +12,17 @@ export class Login {
 	errorMessage = input<string | null>(null);
 	submitData = output<{ name: string; surname: string; password: string }>();
 
+	showPassword = signal(false);
+
 	loginForm = new FormGroup({
 		name: new FormControl('', [Validators.required]),
 		surname: new FormControl('', [Validators.required]),
 		password: new FormControl('', [Validators.required]),
 	});
+
+	togglePasswordVisibility() {
+		this.showPassword.update((value) => !value);
+	}
 
 	onSubmitAuth() {
 		if (this.loginForm.invalid) return;
