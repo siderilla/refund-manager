@@ -1,0 +1,47 @@
+.background {
+	background-color: rgb(249, 249, 249);
+	margin: 0;
+	padding: 0;
+	height: 100vh;
+	display: flex;
+	align-items: center;
+}
+
+.container {
+	padding: 40px;
+	max-width: 300px;
+	margin: auto;
+	text-align: center;
+}
+
+.logo {
+	font-size: 50px;
+	margin-bottom: 10px;
+}
+
+h1 {
+	color: #007bff;
+	margin: 0;
+	font-size: 48px;
+}
+
+p {
+	color: #696969;
+	margin: 10px 0 25px;
+}
+
+a {
+	display: inline-block;
+	cursor: pointer;
+	border: none;
+	border-radius: 10px;
+	padding: 10px 20px;
+	background-color: rgb(106, 174, 253);
+	color: white;
+	text-decoration: none;
+	transition-duration: 0.4s;
+}
+
+a:hover {
+	background-color: rgb(12, 109, 255);
+}

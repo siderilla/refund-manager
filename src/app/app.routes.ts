@@ -10,5 +10,9 @@ export const routes: Routes = [
 		canActivate: [authGuard],
 		loadComponent: () => import('./components/dashboard/dashboard').then((m) => m.Dashboard),
 	},
-	{ path: '**', redirectTo: '' }
+	{
+		path: '**',
+		title: 'Not Found',
+		loadComponent: () => import('./components/not-found/not-found').then((m) => m.NotFound),
+	},
 ];
