@@ -1,6 +1,6 @@
 <div class="list-container">
 	<ag-grid-angular
-		class="ag-theme-material grid"
+		class="ag-theme-material grid desktop-view"
 		[rowData]="outlays()"
 		[columnDefs]="colDefs"
 		[defaultColDef]="defaultColDef"
@@ -8,4 +8,55 @@
 		[paginationPageSize]="15"
 		(cellClicked)="onCellClicked($event)">
 	</ag-grid-angular>
+
+	<div class="mobile-view">
+		@if (outlays().length === 0) {
+			<p class="empty-state">Nothing to show here.</p>
+		}
+
+		@for (outlay of outlays(); track outlay.id) {
+			<div class="request-card">
+				<div class="card-row card-top">
+					<span class="card-date">{{ outlay.date | date }}</span>
+					<span class="status-chip" [class]="statusClass(outlay.status)">{{ outlay.status }}</span>
+				</div>
+
+				@if (showEmployeeColumn()) {
+					<div class="card-row">
+						<span class="card-label">Employee</span>
+						<span>{{ outlay.employeeFullName }}</span>
+					</div>
+				}
+
+				<div class="card-row">
+					<span class="card-label">Category</span>
+					<span>{{ outlay.categoryName }}</span>
+				</div>
+
+				<div class="card-row">
+					<span class="card-label">Expense</span>
+					<span>{{ outlay.amount }} €</span>
+				</div>
+
+				<div class="card-row">
+					<span class="card-label">Refund</span>
+					<span>{{ outlay.refundedAmount != null ? outlay.refundedAmount + ' €' : '---' }}</span>
+				</div>
+
+				@if (outlay.description) {
+					<div class="card-row">
+						<span class="card-label">Notes</span>
+						<span class="card-notes">{{ outlay.description }}</span>
+					</div>
+				}
+
+				@if (showActions()) {
+					<div class="card-actions">
+						<button class="action-btn approve-btn" (click)="onCardAction(outlay.id, true)">Approve</button>
+						<button class="action-btn reject-btn" (click)="onCardAction(outlay.id, false)">Reject</button>
+					</div>
+				}
+			</div>
+		}
+	</div>
 </div>

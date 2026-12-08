@@ -1,5 +1,6 @@
 import {
 	Component,
+	computed,
 	effect,
 	inject,
 	input,
@@ -7,6 +8,7 @@ import {
 	signal,
 	ChangeDetectionStrategy,
 } from '@angular/core';
+import { DatePipe } from '@angular/common';
 import { View as ViewType } from '../../models/view';
 import { EmployeeOutputDto } from '../../models/employee-output';
 import { OutlayService } from '../../services/outlay';
@@ -23,6 +25,7 @@ ModuleRegistry.registerModules([AllCommunityModule]);
 	selector: 'app-requests-list',
 	imports: [
 		AgGridAngular,
+		DatePipe,
 	],
 	templateUrl: './requests-list.html',
 	changeDetection: ChangeDetectionStrategy.Eager,
@@ -53,6 +56,25 @@ export class RequestsList {
 		[OUTLAY_STATUS.APPROVED]: 'status-approved',
 		[OUTLAY_STATUS.REJECTED]: 'status-rejected',
 	};
+
+	// same conditions used to build the ag-grid columns, reused by the
+	// mobile card layout so both views stay in sync.
+	showEmployeeColumn = computed(() => {
+		const view = this.activeView()?.type ?? '';
+		return view.includes('requests-pending') || view.includes('requests-archive');
+	});
+
+	showActions = computed(() => this.activeView()?.type === 'requests-pending' && this.isHR());
+
+	statusClass(status: string): string {
+		return this.STATUS_CSS_CLASS[status] ?? '';
+	}
+
+	onCardAction(outlayId: string, approve: boolean) {
+		this.refundService.processRefund(outlayId, approve).subscribe(() => {
+			this.loadData(this.activeView()!.type, this.employee()!.id);
+		});
+	}
 
 	constructor() {
 		effect(() => {
