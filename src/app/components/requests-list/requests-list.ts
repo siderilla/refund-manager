@@ -83,7 +83,7 @@ export class RequestsList {
 				field: 'description',
 				headerName: 'Notes',
 				tooltipField: 'description', // shows the full text on mouse hover
-				minWidth: 200,
+				minWidth: 130,
 			},
 			{
 				field: 'status',
@@ -110,6 +110,7 @@ export class RequestsList {
 				headerName: 'Actions',
 				sortable: false,
 				filter: false,
+				minWidth: 170,
 				cellRenderer: (p: any) => `
 					<button class="action-btn approve-btn" data-action="approve" data-id="${p.data.id}">Approve</button>
 					<button class="action-btn reject-btn" data-action="reject" data-id="${p.data.id}">Reject</button>

@@ -4,7 +4,22 @@
 	border-radius: 12px;
 	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
 	overflow: hidden;
-	height: 600px;
+
+	/* COMPORTAMENTO MOBILE/TABLET: meno margine, e scroll
+	   orizzontale invece di tagliare le colonne che non entrano */
+	@media (max-width: 991px) {
+		margin: 10px;
+		overflow-x: auto;
+	}
+
+	.grid {
+		width: 100%;
+		height: 600px;
+
+		@media (max-width: 991px) {
+			height: 480px;
+		}
+	}
 
 	::ng-deep {
 
