@@ -77,21 +77,25 @@ button {
 .outlay-amount {
 	position: absolute;
 	top: 5px;
-	left: 6px;
+	left: 0;
+	right: 0;
+	box-sizing: border-box;
+	padding: 0 6px;
 	font-size: .7rem;
 	font-weight: 600;
 	color: rgb(55, 55, 55);
 	user-select: none;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	text-align: center;
 
 	/* COMPORTAMENTO MOBILE */
 	@media (max-width: 767px) {
 		font-size: 0.6rem;
 		font-weight: 700;
 		line-height: 1;
-		width: 100%;
-		white-space: nowrap;
-		overflow: hidden;
-		text-overflow: ellipsis;
+		padding: 0 3px;
 	}
 }
 
