@@ -43,6 +43,13 @@ input:focus {
 	box-shadow: 0 0 5px rgba(0, 123, 255, 0.2);
 }
 
+.login-error {
+	margin: -5px 0 0;
+	color: rgb(220, 53, 69);
+	font-size: 13px;
+	text-align: center;
+}
+
 button {
 	cursor: pointer;
 	border: none;

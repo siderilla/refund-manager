@@ -1,4 +1,4 @@
-import { Component, output, ChangeDetectionStrategy } from '@angular/core';
+import { Component, input, output, ChangeDetectionStrategy } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 
 @Component({
@@ -9,6 +9,7 @@ import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angula
 	styleUrl: './login.scss',
 })
 export class Login {
+	errorMessage = input<string | null>(null);
 	submitData = output<{ name: string; surname: string; password: string }>();
 
 	loginForm = new FormGroup({
