@@ -18,12 +18,24 @@
 	text-align: center;
 }
 
+.budget-header {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+}
+
 .budget-title {
 	margin: 0;
 	font-size: 14px;
 	color: #696969;
 	text-transform: uppercase;
 	letter-spacing: 0.5px;
+}
+
+.budget-subtitle {
+	margin: 0;
+	font-size: 11px;
+	color: #a0a0a0;
 }
 
 .circle {
