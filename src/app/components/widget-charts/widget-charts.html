@@ -14,14 +14,8 @@
 		@for (item of daySummary(); track item.categoryName) {
 		<div class="column-wrap">
 			<div class="graph-area">
-				<div class="bar-row">
-					<div class="outlay-column" [style.--bar-value]="getColumnHeight(item.outlayAmount)"></div>
-					<span class="bar-value-label">{{ item.outlayAmount }}€</span>
-				</div>
-				<div class="bar-row">
-					<div class="refund-column" [style.--bar-value]="getColumnHeight(item.refundAmount)"></div>
-					<span class="bar-value-label">{{ item.refundAmount }}€</span>
-				</div>
+				<div class="outlay-column" [style.height]="getColumnHeight(item.outlayAmount)"></div>
+				<div class="refund-column" [style.height]="getColumnHeight(item.refundAmount)"></div>
 			</div>
 			<div class="meta-bottom">
 				<span class="category-label">{{ item.categoryName }}</span>
