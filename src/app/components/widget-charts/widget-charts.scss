@@ -36,27 +36,15 @@
 		min-height: 0;
 	}
 
+	/* COMPORTAMENTO MOBILE: le categorie non sono più colonne
+	   affiancate con scroll orizzontale, ma righe impilate verticalmente */
 	@media (max-width: 767px) {
-		height: 280px;
+		height: auto;
+		flex-direction: column;
 		justify-content: flex-start;
-		overflow-x: auto;
-		overflow-y: hidden;
-		padding-bottom: 8px;
-		gap: 8px;
-
-		&::-webkit-scrollbar {
-			height: 4px;
-		}
-
-		&::-webkit-scrollbar-track {
-			background: #f1f5f9;
-			border-radius: 4px;
-		}
-
-		&::-webkit-scrollbar-thumb {
-			background: #cbd5e0;
-			border-radius: 4px;
-		}
+		overflow: visible;
+		padding-bottom: 0;
+		gap: 10px;
 	}
 }
 
@@ -80,6 +68,12 @@
 		height: 350px;
 		min-height: 0;
 	}
+
+	/* COMPORTAMENTO MOBILE: non ha senso ruotata di 90°, le barre
+	   mostrano il loro valore direttamente (vedi .bar-value-label) */
+	@media (max-width: 767px) {
+		display: none;
+	}
 }
 
 .axis-ticks-wrapper {
@@ -93,11 +87,6 @@
 .axis-spacer {
 	height: 21px;
 	flex-shrink: 0;
-
-	@media (max-width: 767px) {
-		height: 32px;
-		/* Compensazione per la scrollbar mobile */
-	}
 }
 
 .column-wrap {
@@ -111,10 +100,14 @@
 	margin: 0px;
 	padding: 0px;
 
+	/* COMPORTAMENTO MOBILE: etichetta categoria a sinistra,
+	   barre orizzontali a destra, invece di barre sopra ed
+	   etichetta sotto */
 	@media (max-width: 767px) {
-		gap: 2px;
-		min-width: 35px;
-		// flex-shrink: 0;
+		flex-direction: row;
+		align-items: center;
+		gap: 10px;
+		width: 100%;
 	}
 }
 
@@ -125,6 +118,12 @@
 	gap: 2px;
 	width: 100%;
 	flex-shrink: 0;
+
+	@media (max-width: 767px) {
+		order: -1;
+		width: 76px;
+		align-items: flex-start;
+	}
 }
 
 .category-label {
@@ -137,6 +136,13 @@
 	overflow: hidden;
 	white-space: nowrap;
 	text-overflow: ellipsis;
+
+	@media (max-width: 767px) {
+		text-align: left;
+		white-space: normal;
+		overflow: visible;
+		text-overflow: unset;
+	}
 }
 
 .graph-area {
@@ -149,20 +155,61 @@
 	overflow: hidden;
 	min-height: 0;
 
+	/* COMPORTAMENTO MOBILE: le due barre passano da verticali (una
+	   accanto all'altra) a orizzontali (una sopra l'altra) */
 	@media (max-width: 767px) {
-		width: 85%;
+		width: 100%;
+		flex-direction: column;
+		align-items: stretch;
+		justify-content: center;
+		gap: 4px;
+	}
+}
+
+.bar-row {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	height: 100%;
+	width: 30%;
+
+	@media (max-width: 767px) {
+		flex-direction: row;
+		width: 100%;
+		height: 14px;
+		gap: 6px;
+	}
+}
+
+.bar-value-label {
+	display: none;
+
+	@media (max-width: 767px) {
+		display: block;
+		font-size: 10px;
+		color: #718096;
+		white-space: nowrap;
+		flex-shrink: 0;
 	}
 }
 
 .outlay-column,
 .refund-column {
-	width: 30%;
-	height: 100%;
+	width: 100%;
+	height: var(--bar-value);
 	border-radius: 3px 3px 0 0;
 	transition: height 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
 	min-width: 4px;
 	flex-shrink: 0;
 	min-height: 4px;
+
+	@media (max-width: 767px) {
+		width: var(--bar-value);
+		height: 100%;
+		min-height: 0;
+		border-radius: 0 3px 3px 0;
+		transition: width 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+	}
 }
 
 .outlay-column {
