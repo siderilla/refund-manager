@@ -72,5 +72,11 @@ export class WidgetCharts {
 		return value.toString() + '%';
 	}
 
-	getBudgetRatio() { }
+	formatAxis(amount: number): string {
+		return `${Math.round(amount)}€`;
+	}
+
+	formatAmount(amount: number): string {
+		return `${Number((amount ?? 0).toFixed(2))}€`;
+	}
 }

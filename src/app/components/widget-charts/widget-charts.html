@@ -2,10 +2,10 @@
 
 	<div class="side-axis">
 		<div class="axis-ticks-wrapper">
-			<span class="axis-tick">{{ maxAmount }}€</span>
-			<span class="axis-tick">{{ Math.round(maxAmount * 0.66) }}€</span>
-			<span class="axis-tick">{{ Math.round(maxAmount * 0.33) }}€</span>
-			<span class="axis-tick">0€</span>
+			<span class="axis-tick">{{ formatAxis(maxAmount) }}</span>
+			<span class="axis-tick">{{ formatAxis(maxAmount * 0.66) }}</span>
+			<span class="axis-tick">{{ formatAxis(maxAmount * 0.33) }}</span>
+			<span class="axis-tick">{{ formatAxis(0) }}</span>
 		</div>
 		<div class="axis-spacer"></div>
 	</div>
@@ -23,5 +23,34 @@
 		</div>
 		}
 	</div>
-	
+
 </div>
+
+	<div class="hbars">
+		<div class="hbars-legend">
+			<span class="legend-item"><span class="legend-dot outlay"></span>Spent</span>
+			<span class="legend-item"><span class="legend-dot refund"></span>Refunded</span>
+		</div>
+
+	@for (item of daySummary(); track item.categoryName) {
+		<div class="hbar-row">
+			<span class="hbar-label">{{ item.categoryName }}</span>
+			<div class="hbar-tracks">
+			<div class="hbar-track">
+				<div class="hbar-fill-area">
+				<div class="hbar outlay" [class.empty]="!item.outlayAmount"
+					[style.width]="getColumnHeight(item.outlayAmount)"></div>
+				</div>
+				<span class="hbar-value outlay">{{ formatAmount(item.outlayAmount) }}</span>
+			</div>
+			<div class="hbar-track">
+				<div class="hbar-fill-area">
+				<div class="hbar refund" [class.empty]="!item.refundAmount"
+					[style.width]="getColumnHeight(item.refundAmount)"></div>
+				</div>
+				<span class="hbar-value refund">{{ formatAmount(item.refundAmount) }}</span>
+			</div>
+			</div>
+		</div>
+	}
+	</div>

@@ -16,7 +16,7 @@ export class Sidebar {
 	viewSelected = output<View>();
 	activeView = input<View>();
 
-	isCollapsed = signal(window.innerWidth < 992 ? false : true);
+	isCollapsed = signal(true);
 
 	onViewSelected(view: View) {
 		this.viewSelected.emit(view);
