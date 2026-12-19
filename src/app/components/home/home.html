@@ -1,1 +1,5 @@
-<app-login [errorMessage]="loginError()" (submitData)="onLogin($event)"></app-login>
+<app-login 
+	[errorMessage]="loginError()" 
+	[isWakingUp]="isWakingUp()"
+	(submitData)="onLogin($event)">
+</app-login>

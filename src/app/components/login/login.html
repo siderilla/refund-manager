@@ -18,7 +18,13 @@
 			@if (errorMessage()) {
 				<p class="login-error">{{ errorMessage() }}</p>
 			}
-			<button type="submit" (click)="onSubmitAuth()">Log In</button>
+			<button type="submit" (click)="onSubmitAuth()" [disabled]="isWakingUp()">
+				@if (isWakingUp()) {
+				<i class="fa-solid fa-spinner fa-spin"></i> Waking up the server…
+				} @else {
+				Log In
+				}
+			</button>
 		</form>
 	</div>
 </div>

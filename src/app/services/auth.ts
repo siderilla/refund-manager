@@ -21,4 +21,8 @@ export class AuthService {
 		return this.http.post<LoginOutputDto>(`${this.baseUrl}/Auth/login`, { name, surname, password });
 	}
 
+	wakeUpServer(): void {
+		const rootUrl = this.baseUrl.replace(/\/api$/, '');
+		this.http.get(rootUrl).subscribe({ error: () => { } });
+	}
 }

@@ -10,6 +10,7 @@ import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angula
 })
 export class Login {
 	errorMessage = input<string | null>(null);
+	isWakingUp = input<boolean>(false);
 	submitData = output<{ name: string; surname: string; password: string }>();
 
 	showPassword = signal(false);
